@@ -85,7 +85,7 @@ export const PACKAGES = [
   {
     id: "family-fiesta",
     name: "Family Fiesta Feast",
-    eventType: "Birthday",
+    eventType: "Family Fiesta",
     packageType: "Family Style",
     image: IMAGES.familyStyle,
     dishes: ["Garlic Bread & Dips", "Lechon Belly", "Kare-Kare", "Halo-Halo"],
@@ -141,6 +141,159 @@ export const PACKAGES = [
     },
     inclusions: ["Live cooking chefs", "Premium chafing setup", "Event coordinator", "AV system", "Branded signage"],
     serviceStyle: "Buffet",
+  },
+];
+
+export function getPackagePriceForPax(
+  packageData: { priceTiers?: Array<{ pax: number; total: number }> },
+  pax: number
+) {
+  const matchingTier = packageData.priceTiers?.find((tier) => tier.pax === pax);
+  return matchingTier?.total ?? packageData.priceTiers?.[0]?.total ?? 0;
+}
+
+export const PACKAGE_OPTIONS = [
+  {
+    id: "package-a",
+    title: "Package A",
+    image: IMAGES.buffet,
+    priceLabel: "From ₱28,500",
+    pricePerPerson: 950,
+    priceTiers: [
+      { pax: 30, total: 28500 },
+      { pax: 40, total: 37600 },
+      { pax: 50, total: 46500 },
+      { pax: 60, total: 55200 },
+      { pax: 70, total: 63700 },
+    ],
+    serving: "Base 30 pax",
+    summary: "A classic catering package with soups, appetizers, and crowd-favorite entrees.",
+    description:
+      "Package A is designed for intimate events and offers a balanced combination of soups, hot starters, vegetables, and select protein dishes.",
+    menuSections: [
+      { label: "SOUP (Choose 1)", items: ["Mushroom Soup", "Corn and Crab Soup", "Pumpkin Soup"] },
+      { label: "APPETIZER (Choose 1)", items: ["Canape (Tuna/Chicken)", "Ham and Cheese Pinwheel", "Caesar Salad"] },
+      { label: "VEGETABLE OR PASTA/NOODLES (Choose 1)", items: ["Chopsuey", "Pakbet", "Sizzling Tofu", "Garlic Butter Mushroom", "Chapchae", "Pancit Bihon-Canton", "Aglio e Olio", "Filipino-Style Spaghetti", "Spaghetti Bolognese"] },
+      { label: "CHICKEN OR PORK (Choose 1)", items: ["Chicken Teriyaki", "Chicken Adobo", "Fried Chicken", "Pork Sisig", "Pork Tonkatsu", "Grilled Liempo", "Lechon Kawali"] },
+      { label: "BEEF OR SEAFOOD (Choose 1)", items: ["Beef with Broccoli", "Beef and Mushroom Stir-Fry", "Garlic and Pepper Beef with Mushroom", "Sweet and Sour Fish Fillet", "Fish Fillet with Tartar Sauce"] },
+      { label: "DESSERT (Choose 1)", items: ["Mango Tapioca", "Coffee Jelly", "Buko Pandan"] },
+      { label: "DRINKS (Choose 1)", items: ["Iced Tea", "Cucumber Lemonade", "Softdrinks"] },
+    ],
+    inclusions: [
+      "Full package consultation",
+      "Menu customization support",
+      "Standard table setup",
+      "Service team",
+      "Beverage station",
+    ],
+  },
+  {
+    id: "package-b",
+    title: "Package B",
+    image: IMAGES.buffet,
+    priceLabel: "From ₱30,000",
+    pricePerPerson: 1000,
+    priceTiers: [
+      { pax: 30, total: 30000 },
+      { pax: 40, total: 39600 },
+      { pax: 50, total: 49000 },
+      { pax: 60, total: 58200 },
+      { pax: 70, total: 67200 },
+    ],
+    serving: "Base 30 pax",
+    summary: "A premium package with upgraded appetizers and a richer selection of protein dishes.",
+    description:
+      "Package B adds premium starters and elevated entrees for guests who want an upgraded catering experience.",
+    menuSections: [
+      { label: "SOUP (Choose 1)", items: ["Mushroom Soup", "Corn and Crab Soup", "Pumpkin Soup"] },
+      { label: "APPETIZER (Choose 1)", items: ["Canape (Tuna/Chicken)", "Ham and Cheese Pinwheel", "Caesar Salad"] },
+      { label: "VEGETABLE OR PASTA/NOODLES (Choose 1)", items: ["Chopsuey", "Pakbet", "Sizzling Tofu", "Garlic Butter Mushroom", "Chapchae", "Pancit Bihon-Canton", "Aglio e Olio", "Filipino-Style Spaghetti", "Spaghetti Bolognese"] },
+      { label: "CHICKEN (Choose 1)", items: ["Chicken Teriyaki", "Chicken Adobo", "Fried Chicken"] },
+      { label: "PORK (Choose 1)", items: ["Pork Sisig", "Pork Tonkatsu", "Grilled Liempo", "Lechon Kawali"] },
+      { label: "BEEF OR SEAFOOD (Choose 1)", items: ["Beef with Broccoli", "Beef and Mushroom Stir-Fry", "Garlic and Pepper Beef Mushroom", "Sweet and Sour Fish Fillet", "Fish Fillet with Tartar Sauce"] },
+      { label: "DESSERT (Choose 1)", items: ["Mango Tapioca", "Coffee Jelly", "Buko Pandan"] },
+      { label: "DRINKS (Choose 1)", items: ["Iced Tea", "Cucumber Lemonade", "Softdrinks"] },
+    ],
+    inclusions: [
+      "Premium menu presentation",
+      "Customized buffet layout",
+      "Enhanced service team",
+      "Table linens and décor",
+      "Beverage service",
+    ],
+  },
+  {
+    id: "package-c",
+    title: "Package C",
+    image: IMAGES.buffet,
+    priceLabel: "From ₱32,100",
+    pricePerPerson: 1070,
+    priceTiers: [
+      { pax: 30, total: 32100 },
+      { pax: 40, total: 42400 },
+      { pax: 50, total: 52500 },
+      { pax: 60, total: 62400 },
+      { pax: 70, total: 72100 },
+    ],
+    serving: "Base 30 pax",
+    summary: "A signature package featuring an expanded menu and premium meat, seafood, and pasta options.",
+    description:
+      "Package C brings richer flavors and broader variety, including premium proteins and a large selection of vegetables and pastas.",
+    menuSections: [
+      { label: "SOUP (Choose 1)", items: ["Mushroom Soup", "Corn and Crab Soup", "Pumpkin Soup"] },
+      { label: "APPETIZER (Choose 1)", items: ["Canape (Tuna/Chicken)", "Ham and Cheese Pinwheel", "Caesar Salad"] },
+      { label: "VEGETABLE (Choose 1)", items: ["Chopsuey", "Pakbet", "Sizzling Tofu", "Garlic Butter Mushroom"] },
+      { label: "PASTA/NOODLES (Choose 1)", items: ["Chapchae", "Pancit Bihon-Canton", "Aglio e Olio", "Filipino-Style Spaghetti", "Spaghetti Bolognese", "Traditional Carbonara", "Tomato and Basil Rigatoni"] },
+      { label: "CHICKEN (Choose 1)", items: ["Chicken Teriyaki", "Chicken Adobo", "Fried Chicken", "Chicken Wings", "Chicken Caldereta", "Lemon Herb Chicken"] },
+      { label: "PORK (Choose 1)", items: ["Pork Sisig", "Pork Tonkatsu", "Grilled Liempo", "Lechon Kawali", "Menudo", "Kare-Kare with Crispy Lechon Kawali"] },
+      { label: "BEEF OR SEAFOOD (Choose 1)", items: ["Beef with Broccoli", "Beef and Mushroom Stir-Fry", "Garlic and Pepper Beef Mushroom", "Beef Caldereta", "Sweet and Sour Fish Fillet", "Fish Fillet with Tartar Sauce", "Buttered Garlic Shrimp", "Mixed Seafoods in Oyster Sauce"] },
+      { label: "DESSERT (Choose 1)", items: ["Mango Tapioca", "Coffee Jelly", "Buko Pandan"] },
+      { label: "DRINKS (Choose 1)", items: ["Iced Tea", "Cucumber Lemonade", "Softdrinks"] },
+    ],
+    inclusions: [
+      "Premium chef consultation",
+      "Enhanced buffet presentation",
+      "Dedicated service staff",
+      "Custom décor accents",
+      "Full beverage service",
+    ],
+  },
+  {
+    id: "package-d",
+    title: "Package D",
+    image: IMAGES.buffet,
+    priceLabel: "From ₱35,100",
+    pricePerPerson: 1170,
+    priceTiers: [
+      { pax: 30, total: 35100 },
+      { pax: 40, total: 46400 },
+      { pax: 50, total: 57500 },
+      { pax: 60, total: 68400 },
+      { pax: 70, total: 79100 },
+    ],
+    serving: "Base 30 pax",
+    summary: "A luxury catering package with elevated seafood selections and a comprehensive gourmet spread.",
+    description:
+      "Package D is our top-tier catering package, offering the largest menu selection and premium seafood, meats, and pasta dishes.",
+    menuSections: [
+      { label: "SOUP (Choose 1)", items: ["Mushroom Soup", "Corn and Crab Soup", "Pumpkin Soup"] },
+      { label: "APPETIZER (Choose 1)", items: ["Canape (Tuna/Chicken)", "Ham and Cheese Pinwheel", "Caesar Salad"] },
+      { label: "VEGETABLE (Choose 1)", items: ["Chopsuey", "Pakbet", "Sizzling Tofu", "Garlic Butter Mushroom"] },
+      { label: "PASTA/NOODLES (Choose 1)", items: ["Chapchae", "Pancit Bihon-Canton", "Aglio e Olio", "Filipino-Style Spaghetti", "Spaghetti Bolognese", "Traditional Carbonara", "Tomato and Basil Rigatoni"] },
+      { label: "CHICKEN (Choose 1)", items: ["Chicken Teriyaki", "Chicken Adobo", "Fried Chicken", "Chicken Wings", "Chicken Caldereta", "Lemon Herb Chicken"] },
+      { label: "PORK (Choose 1)", items: ["Pork Sisig", "Pork Tonkatsu", "Grilled Liempo", "Lechon Kawali", "Menudo", "Kare-Kare with Crispy Lechon Kawali"] },
+      { label: "BEEF (Choose 1)", items: ["Beef with Broccoli", "Beef and Mushroom Stir-Fry", "Garlic and Pepper Beef Mushroom", "Beef Caldereta"] },
+      { label: "SEAFOOD (Choose 1)", items: ["Sweet and Sour Fish Fillet", "Fish Fillet with Tartar Sauce", "Buttered Garlic Shrimp", "Mixed Seafoods in Oyster Sauce"] },
+      { label: "DESSERT (Choose 1)", items: ["Mango Tapioca", "Coffee Jelly", "Buko Pandan"] },
+      { label: "DRINKS (Choose 1)", items: ["Iced Tea", "Cucumber Lemonade", "Softdrinks"] },
+    ],
+    inclusions: [
+      "Luxury buffet setup",
+      "Premium service crew",
+      "Custom floral accents",
+      "Full event coordination",
+      "Dessert and beverage station",
+    ],
   },
 ];
 

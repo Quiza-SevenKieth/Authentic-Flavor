@@ -22,8 +22,8 @@ export function AuthPage() {
         <img src={IMAGES.ambiance} alt="Venue" className="w-full h-full object-cover" />
         <div className="absolute inset-0 bg-gradient-to-br from-[#1A0E08]/90 via-[#1A0E08]/70 to-[#C8922A]/30" />
         <div className="absolute inset-0 flex flex-col items-center justify-center px-10 text-center">
-          <div className="w-14 h-14 rounded-full bg-gradient-to-br from-[#C8922A] to-[#C4541A] flex items-center justify-center mb-4 shadow-2xl">
-            <ChefHat size={24} className="text-[#F5F0E8]" />
+          <div className="w-16 h-16 rounded-full overflow-hidden shadow-2xl mb-4">
+            <img src="/authentic_flavor_logo.png" alt="Authentic Flavors" className="w-full h-full object-cover" />
           </div>
           <h2 className="font-['Playfair_Display'] text-[#F5F0E8] text-3xl mb-2">
             Authentic Flavors<br />by Chef Ramos
@@ -46,8 +46,12 @@ export function AuthPage() {
         <div className="w-full max-w-md my-auto">
           {/* Logo (mobile) */}
           <div className="lg:hidden flex items-center justify-center gap-2 mb-6">
-            <div className="w-10 h-10 rounded-full bg-gradient-to-br from-[#C8922A] to-[#C4541A] flex items-center justify-center">
-              <ChefHat size={20} className="text-[#F5F0E8]" />
+            <div className="w-10 h-10 rounded-full overflow-hidden">
+              <img
+                src="/authentic_flavor_logo.png"
+                alt="Authentic Flavors"
+                className="w-full h-full object-cover"
+              />
             </div>
             <div>
               <p className="text-[#2C1810] text-sm font-['Playfair_Display']">Authentic Flavors</p>

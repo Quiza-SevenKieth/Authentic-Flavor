@@ -1,5 +1,5 @@
 import { Link } from "react-router";
-import { ChefHat, MapPin, Phone, Mail, Instagram, Facebook } from "lucide-react";
+import { MapPin, Phone, Mail, Instagram, Facebook } from "lucide-react";
 
 export function Footer() {
   return (
@@ -8,10 +8,12 @@ export function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-4 gap-10 mb-10">
           {/* Brand */}
           <div className="md:col-span-1">
-            <div className="flex items-center gap-2 mb-4">
-              <div className="w-9 h-9 rounded-full bg-gradient-to-br from-[#C8922A] to-[#C4541A] flex items-center justify-center">
-                <ChefHat size={18} className="text-[#F5F0E8]" />
-              </div>
+            <div className="flex items-center gap-3 mb-4">
+              <img
+                src="/authentic_flavor_logo.png"
+                alt="Authentic Flavors"
+                className="h-10 w-auto object-contain"
+              />
               <div>
                 <p className="text-[#F5F0E8] text-sm font-['Playfair_Display']">Authentic Flavors</p>
                 <p className="text-[#C8922A] text-[10px] tracking-widest uppercase">by Chef Ramos</p>
@@ -21,10 +23,10 @@ export function Footer() {
               Exclusive private dining and event hosting for life's most cherished celebrations.
             </p>
             <div className="flex gap-3 mt-4">
-              <a href="#" className="w-8 h-8 rounded-full border border-[#C8922A]/40 flex items-center justify-center hover:border-[#C8922A] hover:text-[#C8922A] transition-colors">
+              <a href="https://www.instagram.com/authenticflavorsbycheframos/" target="_blank" rel="noopener noreferrer" className="w-8 h-8 rounded-full border border-[#C8922A]/40 flex items-center justify-center hover:border-[#C8922A] hover:text-[#C8922A] transition-colors">
                 <Instagram size={15} />
               </a>
-              <a href="#" className="w-8 h-8 rounded-full border border-[#C8922A]/40 flex items-center justify-center hover:border-[#C8922A] hover:text-[#C8922A] transition-colors">
+              <a href="https://web.facebook.com/authenticflavorsbycheframos" target="_blank" rel="noopener noreferrer" className="w-8 h-8 rounded-full border border-[#C8922A]/40 flex items-center justify-center hover:border-[#C8922A] hover:text-[#C8922A] transition-colors">
                 <Facebook size={15} />
               </a>
             </div>
@@ -37,8 +39,7 @@ export function Footer() {
               {[
                 { label: "Home", path: "/" },
                 { label: "About Chef Ramos", path: "/about" },
-                { label: "Event Packages", path: "/packages" },
-                { label: "Book an Event", path: "/booking" },
+                { label: "Book an Event", path: "/packages" },
                 { label: "Feedback & Reviews", path: "/feedback" },
               ].map((link) => (
                 <li key={link.path}>
@@ -54,8 +55,18 @@ export function Footer() {
           <div>
             <h4 className="text-[#C8922A] font-['Playfair_Display'] mb-4">Events We Host</h4>
             <ul className="space-y-2 font-['Lato'] text-sm">
-              {["Birthday Celebrations", "Wedding Receptions", "Corporate Dinners", "Anniversary Events", "Family Reunions", "Intimate Gatherings"].map((item) => (
-                <li key={item} className="hover:text-[#C8922A] transition-colors cursor-pointer">{item}</li>
+              {[
+                { label: "Birthday Celebrations", path: "/package-selection?event=Birthday&package=package-a" },
+                { label: "Wedding Receptions", path: "/package-selection?event=Wedding&package=package-c" },
+                { label: "Corporate Dinners", path: "/package-selection?event=Corporate&package=package-b" },
+                { label: "Anniversary Events", path: "/package-selection?event=Anniversary&package=package-d" },
+                { label: "Family Reunions", path: "/package-selection?event=Family%20Fiesta&package=package-a" },
+              ].map((item) => (
+                <li key={item.label}>
+                  <Link to={item.path} className="hover:text-[#C8922A] transition-colors">
+                    {item.label}
+                  </Link>
+                </li>
               ))}
             </ul>
           </div>
@@ -66,7 +77,7 @@ export function Footer() {
             <ul className="space-y-3 font-['Lato'] text-sm">
               <li className="flex items-start gap-2">
                 <MapPin size={15} className="text-[#C8922A] mt-0.5 shrink-0" />
-                <span>123 Culinary Lane, Bonifacio Global City, Metro Manila, Philippines</span>
+                <span>35 ML Quezon St. New Lower Bicutan, Taguig City</span>
               </li>
               <li className="flex items-center gap-2">
                 <Phone size={15} className="text-[#C8922A] shrink-0" />

@@ -137,13 +137,13 @@ export function PackageDetailPage() {
               </div>
 
               <Link
-                to={`/booking?package=${pkg.id}`}
+                to={`/booking?event=${encodeURIComponent(pkg.eventType)}&package=package-a`}
                 className="w-full flex items-center justify-center gap-2 py-3.5 bg-gradient-to-r from-[#C8922A] to-[#C4541A] text-[#F5F0E8] rounded-full hover:opacity-90 transition-all font-['Lato'] shadow-md shadow-[#C8922A]/20"
               >
-                Add to Your Celebration <ArrowRight size={16} />
+                Proceed to Booking <ArrowRight size={16} />
               </Link>
               <Link
-                to="/booking"
+                to="/packages"
                 className="w-full flex items-center justify-center gap-2 mt-3 py-3 border border-[#C8922A] text-[#C8922A] rounded-full hover:bg-[#C8922A] hover:text-[#F5F0E8] transition-all font-['Lato'] text-sm"
               >
                 Browse Other Packages

@@ -4,6 +4,7 @@ import { LandingPage } from "./pages/LandingPage";
 import { AboutPage } from "./pages/AboutPage";
 import { PackagesPage } from "./pages/PackagesPage";
 import { PackageDetailPage } from "./pages/PackageDetailPage";
+import { PackageSelectionPage } from "./pages/PackageSelectionPage";
 import { BookingPage } from "./pages/BookingPage";
 import { AuthPage } from "./pages/AuthPage";
 import { CustomerDashboard } from "./pages/CustomerDashboard";
@@ -34,6 +35,8 @@ export const router = createBrowserRouter([
       { path: "about", Component: AboutPage },
       { path: "packages", Component: PackagesPage },
       { path: "packages/:id", Component: PackageDetailPage },
+      { path: "package-selection", Component: PackageSelectionPage },
+      { path: "event", Component: BookingPage },
       { path: "booking", Component: BookingPage },
       { path: "auth", Component: AuthPage },
       { path: "dashboard", Component: CustomerDashboard },

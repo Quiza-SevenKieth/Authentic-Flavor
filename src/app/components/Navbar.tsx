@@ -5,7 +5,7 @@ import { Menu, X, ChefHat, User, LogOut } from "lucide-react";
 const NAV_LINKS = [
   { label: "Home", path: "/" },
   { label: "About", path: "/about" },
-  { label: "Packages", path: "/packages" },
+  { label: "Event", path: "/packages" },
   { label: "Book Now", path: "/booking" },
   { label: "Feedback", path: "/feedback" },
 ];

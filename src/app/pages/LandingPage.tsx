@@ -328,7 +328,7 @@ export function LandingPage() {
             <div className="relative">
               <img src={IMAGES.chef} alt="Chef Ramos" className="w-full rounded-2xl object-cover shadow-xl" style={{ height: "480px" }} />
               <div className="absolute -bottom-4 -right-4 bg-[#2C1810] rounded-2xl px-6 py-4 shadow-xl hidden md:block">
-                <p className="text-[#C8922A] font-['Playfair_Display'] text-xl">12+ Years</p>
+                <p className="text-[#C8922A] font-['Playfair_Display'] text-xl">3 Years</p>
                 <p className="text-[#F5F0E8]/70 text-xs font-['Lato']">of Culinary Excellence</p>
               </div>
             </div>
@@ -338,10 +338,10 @@ export function LandingPage() {
                 Crafting Memories Through <span className="italic text-[#C4541A]">Authentic Flavors</span>
               </h2>
               <p className="text-[#2C1810]/70 font-['Lato'] leading-relaxed mb-4">
-                For over a decade, Chef Ramos has been transforming private celebrations into extraordinary culinary journeys. With training from the finest kitchens across Europe and Asia, he brings international artistry to every plate.
+                For over a 3 Years, Chef Ramos has been transforming private celebrations into extraordinary culinary journeys. Driven by passion, dedication, and years of hands-on experience, Chef Ramos brings quality flavors and exceptional dining experiences to every dish he serves.
               </p>
               <p className="text-[#2C1810]/70 font-['Lato'] leading-relaxed mb-8">
-                Our private venue in the heart of BGC offers an exclusive, intimate setting — perfect for birthdays, weddings, corporate dinners, and every milestone worth celebrating.
+                Our private venue in the heart of Taguig offers an exclusive, intimate setting — perfect for birthdays, weddings, corporate dinners, and every milestone worth celebrating.
               </p>
               <div className="flex gap-3 flex-wrap">
                 {[

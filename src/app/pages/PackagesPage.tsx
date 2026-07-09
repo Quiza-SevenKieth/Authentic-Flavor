@@ -11,7 +11,9 @@ export function PackagesPage() {
   const [typeFilter, setTypeFilter] = useState("All");
   const [search, setSearch] = useState("");
 
-  const filtered = PACKAGES.filter((p) => {
+  const eventPackages = PACKAGES.filter((p) => p.id !== "gourmet-buffet");
+
+  const filtered = eventPackages.filter((p) => {
     const matchEvent = eventFilter === "All" || p.eventType === eventFilter;
     const matchType = typeFilter === "All" || p.packageType === typeFilter;
     const matchSearch = p.name.toLowerCase().includes(search.toLowerCase()) || p.description.toLowerCase().includes(search.toLowerCase());
@@ -114,9 +116,16 @@ export function PackagesPage() {
               <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-7">
                 {filtered.map((pkg) => (
                   <div key={pkg.id} className="rounded-2xl overflow-hidden bg-white shadow-md hover:shadow-xl transition-all group">
-                    <div className="relative overflow-hidden" style={{ height: "220px" }}>
-                      <img src={pkg.image} alt={pkg.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-                      <div className="absolute inset-0 bg-gradient-to-t from-[#1A0E08]/70 via-[#1A0E08]/10 to-transparent" />
+                    <div
+                      className="relative overflow-hidden group-hover:scale-105 transition-transform duration-500"
+                      style={{
+                        height: "220px",
+                        backgroundImage: `url(${pkg.image})`,
+                        backgroundSize: "cover",
+                        backgroundPosition: "center",
+                      }}
+                    >
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#1A0E08]/85 via-[#1A0E08]/20 to-transparent" />
 
                       <div className="absolute top-3 left-3 flex gap-2">
                         <span className="px-2.5 py-1 rounded-full bg-[#C8922A]/90 text-[#F5F0E8] text-[11px] font-['Lato']">{pkg.eventType}</span>
@@ -127,10 +136,13 @@ export function PackagesPage() {
                         <Star size={12} className="text-[#C8922A] fill-[#C8922A]" />
                         <span className="text-[#F5F0E8] text-xs font-['Lato']">{pkg.rating}</span>
                       </div>
+
+                      <div className="absolute inset-x-0 bottom-0 p-4">
+                        <h3 className="font-['Playfair_Display'] text-[#F5F0E8] text-xl">{pkg.name}</h3>
+                      </div>
                     </div>
 
                     <div className="p-5">
-                      <h3 className="font-['Playfair_Display'] text-[#2C1810] text-xl mb-2">{pkg.name}</h3>
                       <p className="text-[#2C1810]/60 text-sm font-['Lato'] leading-relaxed mb-4 line-clamp-2">{pkg.description}</p>
 
                       {/* Dishes Preview */}
@@ -157,13 +169,13 @@ export function PackagesPage() {
                         </div>
                         <div className="flex gap-2">
                           <Link
-                            to={`/packages/${pkg.id}`}
+                            to={`/package-selection?event=${encodeURIComponent(pkg.eventType)}&package=package-a`}
                             className="px-4 py-2 border border-[#C8922A] text-[#C8922A] rounded-full text-sm hover:bg-[#C8922A] hover:text-[#F5F0E8] transition-colors font-['Lato']"
                           >
                             Details
                           </Link>
                           <Link
-                            to={`/booking?package=${pkg.id}`}
+                            to={`/booking?event=${encodeURIComponent(pkg.eventType)}&package=package-a`}
                             className="px-4 py-2 bg-[#2C1810] text-[#F5F0E8] rounded-full text-sm hover:bg-[#C8922A] transition-colors font-['Lato']"
                           >
                             Book

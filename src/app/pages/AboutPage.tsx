@@ -12,12 +12,9 @@ const GALLERY = [
 ];
 
 const MILESTONES = [
-  { year: "2012", event: "Authentic Flavors founded in Makati" },
-  { year: "2015", event: "Expanded to private event hosting in BGC" },
-  { year: "2018", event: "Awarded Best Private Dining Experience – Metro Manila" },
-  { year: "2020", event: "Launched custom dietary-inclusive menus" },
-  { year: "2023", event: "Reached 500+ private events milestone" },
-  { year: "2026", event: "Launched AI-powered event booking system" },
+  { year: "2024", event: "The restaurant was officially established in November 2024 after growing from a successful home-based online food business." },
+  { year: "2025", event: "Through consistent online promotion and customer support, the restaurant expanded its reach and built a strong local reputation." },
+  { year: "2026", event: "The restaurant continues to grow by serving more customers while maintaining its commitment to quality food and excellent service." },
 ];
 
 export function AboutPage() {
@@ -61,17 +58,17 @@ export function AboutPage() {
                 A Culinary Journey Rooted in <span className="italic text-[#C4541A]">Passion & Heritage</span>
               </h2>
               <p className="text-[#2C1810]/70 font-['Lato'] leading-relaxed mb-4">
-                Chef Eduardo Ramos grew up in a kitchen — his grandmother's kitchen in Pampanga, where the foundations of his love for food were laid. At 18, he earned a scholarship to Le Cordon Bleu in Paris, and later refined his craft in Michelin-starred kitchens across Tokyo and Barcelona.
+                Chef Ramos, the owner and founder of the restaurant, started the business during the pandemic as a home-based online food service. What began with the sale of only sisig and chicken wings through online deliveries quickly gained popularity through quality food, excellent service, and effective online promotion.
               </p>
               <p className="text-[#2C1810]/70 font-['Lato'] leading-relaxed mb-4">
-                Returning to the Philippines with a vision, he founded Authentic Flavors in 2012 — a private dining venue where Filipino warmth meets international culinary excellence. Chef Ramos believes food is the language of love, and every event is an opportunity to speak it fluently.
+                As the customer base continued to grow, the business expanded from a small setup into a larger dining establishment.
               </p>
               <p className="text-[#2C1810]/70 font-['Lato'] leading-relaxed mb-8">
-                Today, Authentic Flavors hosts over 500 private events annually, earning a reputation as Metro Manila's most trusted culinary event partner.
+                Established in November 2024, the restaurant stands as the only branch, reflecting Chef Ramos' dedication to maintaining the quality and identity of the brand. From its humble beginnings to its growth today, the restaurant continues to provide memorable dining experiences built on passion, hard work, and the support of its loyal customers.
               </p>
               <div className="grid grid-cols-3 gap-4">
                 {[
-                  { icon: Award, label: "Awards Won", value: "15+" },
+                  { icon: Award, label: "Awards Won", value: "1" },
                   { icon: Users, label: "Events / Year", value: "500+" },
                   { icon: Heart, label: "Guest Rating", value: "4.9★" },
                 ].map(({ icon: Icon, label, value }) => (
@@ -83,34 +80,6 @@ export function AboutPage() {
                 ))}
               </div>
             </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Mission & Vision */}
-      <section className="py-20 bg-[#2C1810]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid md:grid-cols-2 gap-8">
-            {[
-              {
-                title: "Our Mission",
-                icon: Heart,
-                text: "To create extraordinary private dining experiences that celebrate life's most meaningful milestones — through exceptional food, impeccable service, and deeply personalized hospitality.",
-              },
-              {
-                title: "Our Vision",
-                icon: Award,
-                text: "To be the Philippines' most beloved private event culinary partner — setting the gold standard for bespoke dining experiences that honor every culture, dietary need, and celebratory tradition.",
-              },
-            ].map(({ title, icon: Icon, text }) => (
-              <div key={title} className="bg-[#1A0E08] rounded-2xl p-8 border border-[#C8922A]/10">
-                <div className="w-12 h-12 rounded-full bg-[#C8922A]/10 flex items-center justify-center mb-5">
-                  <Icon size={22} className="text-[#C8922A]" />
-                </div>
-                <h3 className="font-['Playfair_Display'] text-[#F5F0E8] text-2xl mb-4">{title}</h3>
-                <p className="text-[#F5F0E8]/65 font-['Lato'] leading-relaxed">{text}</p>
-              </div>
-            ))}
           </div>
         </div>
       </section>
@@ -127,11 +96,9 @@ export function AboutPage() {
               <div className="space-y-4 mb-8">
                 {[
                   { label: "Venue Capacity", value: "10 to 100 guests" },
-                  { label: "Private Dining Rooms", value: "3 exclusive spaces" },
-                  { label: "Location", value: "Bonifacio Global City, Metro Manila" },
-                  { label: "Operating Hours", value: "By appointment (11AM – 11PM)" },
+                  { label: "Location", value: "35 ML Quezon St. New Lower Bicutan, Taguig City" },
+                  { label: "Operating Hours", value: "11am - 10pm Tuesday - Sunday" },
                   { label: "Parking", value: "Dedicated event parking available" },
-                  { label: "Accessibility", value: "Fully wheelchair accessible" },
                 ].map(({ label, value }) => (
                   <div key={label} className="flex justify-between items-center py-3 border-b border-[#C8922A]/15">
                     <span className="text-[#2C1810]/60 text-sm font-['Lato']">{label}</span>
